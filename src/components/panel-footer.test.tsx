@@ -60,6 +60,22 @@ describe("PanelFooter", () => {
     expect(onRefreshAll).toHaveBeenCalledTimes(1)
   })
 
+  it("allows manual refresh when no automatic update is scheduled", async () => {
+    const onRefreshAll = vi.fn()
+    render(
+      <PanelFooter
+        version="0.0.0"
+        autoUpdateNextAt={null}
+        updateStatus={idle}
+        onUpdateInstall={noop}
+        onRefreshAll={onRefreshAll}
+        {...footerProps}
+      />
+    )
+    await userEvent.click(screen.getByRole("button", { name: "Refresh Now" }))
+    expect(onRefreshAll).toHaveBeenCalledTimes(1)
+  })
+
   it("shows Paused when autoUpdateNextAt is null", () => {
     render(
       <PanelFooter

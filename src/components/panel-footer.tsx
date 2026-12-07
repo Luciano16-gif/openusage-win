@@ -121,7 +121,7 @@ export function PanelFooter({
           onUpdateCheck={onUpdateCheck}
           onVersionClick={onShowAbout}
         />
-        {autoUpdateNextAt !== null && onRefreshAll ? (
+        {onRefreshAll ? (
           <button
             type="button"
             onClick={(event) => {
@@ -131,7 +131,7 @@ export function PanelFooter({
             className="text-xs text-muted-foreground tabular-nums hover:text-foreground transition-colors cursor-pointer"
             title="Refresh now"
           >
-            {countdownLabel}
+            {autoUpdateNextAt === null ? "Refresh Now" : countdownLabel}
           </button>
         ) : (
           <span className="text-xs text-muted-foreground tabular-nums">

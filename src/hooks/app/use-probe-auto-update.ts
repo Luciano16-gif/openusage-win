@@ -31,7 +31,7 @@ export function useProbeAutoUpdate({
       return
     }
 
-    const enabledIds = getEnabledPluginIds(pluginSettings)
+    const enabledIds = getEnabledPluginIds(pluginSettings).filter((id) => id !== "antigravity")
     if (enabledIds.length === 0) {
       setAutoUpdateNextAt(null)
       return
@@ -69,7 +69,7 @@ export function useProbeAutoUpdate({
 
   const resetAutoUpdateSchedule = useCallback(() => {
     if (!pluginSettings) return
-    const enabledIds = getEnabledPluginIds(pluginSettings)
+    const enabledIds = getEnabledPluginIds(pluginSettings).filter((id) => id !== "antigravity")
     /* v8 ignore start */
     if (enabledIds.length === 0) {
       setAutoUpdateNextAt(null)

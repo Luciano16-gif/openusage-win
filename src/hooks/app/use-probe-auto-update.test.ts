@@ -77,7 +77,7 @@ describe("useProbeAutoUpdate", () => {
 
     renderHook(() =>
       useProbeAutoUpdate({
-        pluginSettings: { order: ["slow", "idle"], disabled: [] },
+        pluginSettings: { order: ["slow", "idle", "antigravity"], disabled: [] },
         autoUpdateInterval: 15,
         setLoadingForPlugins,
         setErrorForPlugins,
