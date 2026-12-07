@@ -17,15 +17,17 @@ pub(super) fn inject<'js>(
     host: &Object<'js>,
     deadline: ProbeDeadline,
 ) -> rquickjs::Result<()> {
-    let js = ctx.clone();
     host.set(
         "antigravityUsage",
-        Function::new(ctx.clone(), move || -> rquickjs::Result<String> {
-            read_usage(deadline).map_err(|message| {
-                log::warn!("[plugin:antigravity] {message}");
-                Exception::throw_message(&js, message)
-            })
-        })?,
+        Function::new(
+            ctx.clone(),
+            move |ctx_inner: Ctx<'_>| -> rquickjs::Result<String> {
+                read_usage(deadline).map_err(|message| {
+                    log::warn!("[plugin:antigravity] {message}");
+                    Exception::throw_message(&ctx_inner, message)
+                })
+            },
+        )?,
     )
 }
 
@@ -126,6 +128,23 @@ fn cli_error(stderr: &str) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn antigravity_host_can_drop_its_quickjs_runtime() {
+        let runtime = rquickjs::Runtime::new().unwrap();
+        let context = rquickjs::Context::full(&runtime).unwrap();
+        context.with(|ctx| {
+            let host = Object::new(ctx.clone()).unwrap();
+            inject(&ctx, &host, ProbeDeadline::none()).unwrap();
+            ctx.globals().set("host", host).unwrap();
+            assert!(
+                ctx.eval::<bool, _>("typeof host.antigravityUsage === 'function'")
+                    .unwrap()
+            );
+        });
+        drop(context);
+        drop(runtime);
+    }
 
     #[test]
     fn cli_errors_do_not_expose_raw_output() {
