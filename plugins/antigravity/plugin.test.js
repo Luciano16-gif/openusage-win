@@ -14,9 +14,9 @@ describe("Antigravity CLI probe", () => {
   it("reads usage once and preserves the CLI sign-in error", () => {
     const ctx = makeUsage("")
     ctx.host.antigravityUsage.mockImplementation(() => {
-      throw new Error("Sign in with agy in your terminal, then refresh.")
+      throw new Error("Not logged in. Run `agy` to sign in.")
     })
-    expect(() => probe(ctx)).toThrow("Sign in with agy in your terminal")
+    expect(() => probe(ctx)).toThrow("Not logged in. Run `agy` to sign in.")
     expect(ctx.host.antigravityUsage).toHaveBeenCalledExactlyOnceWith()
     expect(ctx.host.http.request).not.toHaveBeenCalled()
   })

@@ -7,7 +7,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, sync_channel};
 use std::time::{Duration, Instant};
 
 const INSTALL: &str = "Install Antigravity CLI (agy) 1.5.22 or later, then refresh.";
-const SIGN_IN: &str = "Sign in with agy in your terminal, then refresh.";
+const SIGN_IN: &str = "Not logged in. Run `agy` to sign in.";
 const FAILED: &str = "Antigravity CLI couldn't read usage. Try refreshing again.";
 const TIMED_OUT: &str = "Antigravity CLI timed out. Try refreshing again.";
 const MAX_OUTPUT: u64 = 4 * 1024 * 1024;

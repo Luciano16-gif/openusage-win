@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { ProviderDetailPage } from "@/pages/provider-detail"
+import type { PluginDisplayState } from "@/lib/plugin-types"
 
 describe("ProviderDetailPage", () => {
   it("shows not found when plugin missing", () => {
@@ -45,30 +46,37 @@ describe("ProviderDetailPage", () => {
     expect(screen.getAllByText("Alpha").length).toBeGreaterThan(0)
   })
 
-  it("explains the first manual refresh and replaces the hint with a real error", () => {
-    const plugin = {
+  it("shows the Antigravity sign-in failure in the standard provider alert", () => {
+    const plugin: PluginDisplayState = {
       meta: { id: "antigravity", name: "Antigravity", iconUrl: "", lines: [] },
       data: null,
       loading: false,
-      error: null,
+      error: "Not logged in. Run `agy` to sign in.",
     }
-    const onRetry = () => {}
     const { rerender } = render(
-      <ProviderDetailPage plugin={plugin} onRetry={onRetry} displayMode="used" resetTimerDisplayMode="relative" />
+      <ProviderDetailPage plugin={plugin} displayMode="used" resetTimerDisplayMode="relative" />
     )
-    expect(screen.getByRole("status")).toHaveTextContent("Use the refresh icon next to Antigravity to load usage.")
-    expect(screen.getAllByRole("button")).toHaveLength(1)
+    const alert = screen.getByRole("alert")
+    expect(alert).toHaveClass("text-destructive")
+    expect(alert).toHaveTextContent("Not logged in. Run agy to sign in.")
 
     rerender(
       <ProviderDetailPage
-        plugin={{ ...plugin, error: "Antigravity CLI couldn't read usage." }}
-        onRetry={onRetry}
+        plugin={{
+          ...plugin,
+          data: {
+            providerId: "antigravity",
+            displayName: "Antigravity",
+            iconUrl: "",
+            lines: [{ type: "progress", label: "Weekly", used: 42, limit: 100, format: { kind: "percent" } }],
+          },
+        }}
         displayMode="used"
         resetTimerDisplayMode="relative"
       />
     )
-    expect(screen.queryByRole("status")).toBeNull()
-    expect(screen.getByRole("alert")).toHaveTextContent("Antigravity CLI couldn't read usage.")
+    expect(screen.getByText("Not logged in. Run `agy` to sign in.")).toHaveClass("truncate")
+    expect(screen.getByText("Weekly")).toBeInTheDocument()
   })
 
   it("renders quick links when provided by plugin meta", () => {

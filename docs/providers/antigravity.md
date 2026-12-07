@@ -6,4 +6,6 @@
 
 OpenUsage runs `agy usage --json` on manual refresh using the account signed in to the CLI. The Antigravity desktop app can stay closed.
 
+If the CLI needs you to sign in, the provider shows a red alert. Run `agy` to sign in, then refresh.
+
 OpenUsage shows Gemini's five-hour and weekly limits, Argon's weekly limit, and the shared Claude/GPT five-hour and weekly limits when the CLI reports them for your account.
