@@ -45,6 +45,32 @@ describe("ProviderDetailPage", () => {
     expect(screen.getAllByText("Alpha").length).toBeGreaterThan(0)
   })
 
+  it("explains the first manual refresh and replaces the hint with a real error", () => {
+    const plugin = {
+      meta: { id: "antigravity", name: "Antigravity", iconUrl: "", lines: [] },
+      data: null,
+      loading: false,
+      error: null,
+    }
+    const onRetry = () => {}
+    const { rerender } = render(
+      <ProviderDetailPage plugin={plugin} onRetry={onRetry} displayMode="used" resetTimerDisplayMode="relative" />
+    )
+    expect(screen.getByRole("status")).toHaveTextContent("Use the refresh icon next to Antigravity to load usage.")
+    expect(screen.getAllByRole("button")).toHaveLength(1)
+
+    rerender(
+      <ProviderDetailPage
+        plugin={{ ...plugin, error: "Antigravity CLI couldn't read usage." }}
+        onRetry={onRetry}
+        displayMode="used"
+        resetTimerDisplayMode="relative"
+      />
+    )
+    expect(screen.queryByRole("status")).toBeNull()
+    expect(screen.getByRole("alert")).toHaveTextContent("Antigravity CLI couldn't read usage.")
+  })
+
   it("renders quick links when provided by plugin meta", () => {
     render(
       <ProviderDetailPage

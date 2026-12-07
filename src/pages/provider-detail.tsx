@@ -40,6 +40,7 @@ export function ProviderDetailPage({
       lastManualRefreshAt={plugin.lastManualRefreshAt}
       lastUpdatedAt={plugin.lastUpdatedAt}
       onRetry={onRetry}
+      manualRefresh={plugin.meta.id === "antigravity"}
       scopeFilter="all"
       displayMode={displayMode}
       resetTimerDisplayMode={resetTimerDisplayMode}

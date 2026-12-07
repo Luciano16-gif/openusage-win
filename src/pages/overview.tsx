@@ -39,6 +39,7 @@ export function OverviewPage({
             lastManualRefreshAt={plugin.lastManualRefreshAt}
             lastUpdatedAt={plugin.lastUpdatedAt}
             onRetry={onRetryPlugin ? () => onRetryPlugin(plugin.meta.id) : undefined}
+            manualRefresh={plugin.meta.id === "antigravity"}
             scopeFilter="overview"
             displayMode={displayMode}
             resetTimerDisplayMode={resetTimerDisplayMode}

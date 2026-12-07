@@ -1,6 +1,7 @@
 import { Fragment, useMemo } from "react"
 import { AlertCircle, ExternalLink, Hourglass, RefreshCw } from "lucide-react"
 import { openUrl } from "@tauri-apps/plugin-opener"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
@@ -30,6 +31,7 @@ interface ProviderCardProps {
   lastManualRefreshAt?: number | null
   lastUpdatedAt?: number | null
   onRetry?: () => void
+  manualRefresh?: boolean
   scopeFilter?: "overview" | "all"
   displayMode: DisplayMode
   resetTimerDisplayMode?: ResetTimerDisplayMode
@@ -105,6 +107,7 @@ export function ProviderCard({
   lastManualRefreshAt,
   lastUpdatedAt,
   onRetry,
+  manualRefresh = false,
   scopeFilter = "all",
   displayMode,
   resetTimerDisplayMode = "relative",
@@ -138,6 +141,7 @@ export function ProviderCard({
   // or the parent is passing lines directly (tests + legacy state paths).
   const hasStaleData = lastUpdatedAt != null || filteredLines.length > 0
   const isRefreshingWithData = loading && hasStaleData
+  const awaitingManualRefresh = manualRefresh && !loading && !error && !hasStaleData
 
   const tickerIntervalMs = cooldownRemainingMs > 0 ? 1000 : 30_000
 
@@ -279,6 +283,12 @@ export function ProviderCard({
           </div>
         )}
         {error && !hasStaleData && <PluginError message={error} />}
+
+        {awaitingManualRefresh && (
+          <Alert role="status">
+            <AlertDescription>Use the refresh icon next to Antigravity to load usage.</AlertDescription>
+          </Alert>
+        )}
 
         {error && hasStaleData && (
           <Tooltip>
