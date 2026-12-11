@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { ProviderDetailPage } from "@/pages/provider-detail"
+import type { PluginDisplayState } from "@/lib/plugin-types"
 
 describe("ProviderDetailPage", () => {
   it("shows not found when plugin missing", () => {
@@ -43,6 +44,39 @@ describe("ProviderDetailPage", () => {
       />
     )
     expect(screen.getAllByText("Alpha").length).toBeGreaterThan(0)
+  })
+
+  it("shows the Antigravity sign-in failure in the standard provider alert", () => {
+    const plugin: PluginDisplayState = {
+      meta: { id: "antigravity", name: "Antigravity", iconUrl: "", lines: [] },
+      data: null,
+      loading: false,
+      error: "Not logged in. Run `agy` to sign in.",
+    }
+    const { rerender } = render(
+      <ProviderDetailPage plugin={plugin} displayMode="used" resetTimerDisplayMode="relative" />
+    )
+    const alert = screen.getByRole("alert")
+    expect(alert).toHaveClass("text-destructive")
+    expect(alert).toHaveTextContent("Not logged in. Run agy to sign in.")
+
+    rerender(
+      <ProviderDetailPage
+        plugin={{
+          ...plugin,
+          data: {
+            providerId: "antigravity",
+            displayName: "Antigravity",
+            iconUrl: "",
+            lines: [{ type: "progress", label: "Weekly", used: 42, limit: 100, format: { kind: "percent" } }],
+          },
+        }}
+        displayMode="used"
+        resetTimerDisplayMode="relative"
+      />
+    )
+    expect(screen.getByText("Not logged in. Run `agy` to sign in.")).toHaveClass("truncate")
+    expect(screen.getByText("Weekly")).toBeInTheDocument()
   })
 
   it("renders quick links when provided by plugin meta", () => {

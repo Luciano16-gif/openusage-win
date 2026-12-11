@@ -59,7 +59,7 @@ impl ProbeDeadline {
             .unwrap_or(false)
     }
 
-    fn clamp_duration(self, requested: Duration) -> Option<Duration> {
+    pub(super) fn clamp_duration(self, requested: Duration) -> Option<Duration> {
         let Some(expires_at) = self.expires_at else {
             return Some(requested);
         };
@@ -137,7 +137,7 @@ fn read_command_stdout(program: &str, args: &[&str]) -> Option<String> {
     Some(String::from_utf8_lossy(&output.stdout).into_owned())
 }
 
-fn hidden_command(program: impl AsRef<OsStr>) -> Command {
+pub(super) fn hidden_command(program: impl AsRef<OsStr>) -> Command {
     let mut command = Command::new(program);
     configure_hidden_command(&mut command);
     command
@@ -677,6 +677,9 @@ pub(crate) fn inject_host_api_with_deadline<'js>(
     inject_sqlite(ctx, &host)?;
     inject_ls(ctx, &host, plugin_id)?;
     inject_ccusage(ctx, &host, plugin_id, deadline)?;
+    if plugin_id == "antigravity" {
+        super::antigravity::inject(ctx, &host, deadline)?;
+    }
 
     probe_ctx.set("host", host)?;
     globals.set("__openusage_ctx", probe_ctx)?;

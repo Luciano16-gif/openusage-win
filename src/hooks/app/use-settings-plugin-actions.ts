@@ -61,11 +61,13 @@ export function useSettingsPluginActions({
 
     if (wasDisabled) {
       disabled.delete(id)
-      setLoadingForPlugins([id])
-      startBatch([id]).catch((error) => {
-        console.error("Failed to start probe for enabled plugin:", error)
-        setErrorForPlugins([id], "Failed to start probe")
-      })
+      if (id !== "antigravity") {
+        setLoadingForPlugins([id])
+        startBatch([id]).catch((error) => {
+          console.error("Failed to start probe for enabled plugin:", error)
+          setErrorForPlugins([id], "Failed to start probe")
+        })
+      }
     } else {
       disabled.add(id)
     }

@@ -125,7 +125,7 @@ export function AppShell({
               updateStatus={updateStatus}
               onUpdateInstall={triggerInstall}
               onUpdateCheck={checkForUpdates}
-              onRefreshAll={onRefreshAll}
+              onRefreshAll={navPlugins.length > 0 ? onRefreshAll : undefined}
               showAbout={showAbout}
               onShowAbout={() => setShowAbout(true)}
               onCloseAbout={() => setShowAbout(false)}
