@@ -11,6 +11,6 @@
     { "type": "progress", "label": "Weekly", "scope": "overview", "period": "weekly", "primaryOrder": 2 },
     { "type": "progress", "label": "Argon Weekly", "scope": "detail" },
     { "type": "progress", "label": "Claude", "scope": "overview" },
-    { "type": "progress", "label": "Claude Weekly", "scope": "detail" }
+    { "type": "progress", "label": "Claude Weekly", "scope": "overview" }
   ]
 }

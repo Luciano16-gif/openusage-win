@@ -337,10 +337,11 @@ try {
 `probe(ctx)` is called when:
 
 - The app loads
+- The user enables the plugin
 - The user clicks Refresh (per-provider retry button)
 - The auto-update timer fires (configurable: 5/15/30/60 minutes)
 
-[Antigravity](../providers/antigravity.md) runs on manual refresh. Its probe uses the built-in `ctx.host.antigravityUsage()` function, which runs `agy usage --json` and returns stdout as text.
+[Antigravity](../providers/antigravity.md) uses the built-in `ctx.host.antigravityUsage()` function, which runs `agy usage --json` and returns stdout as text.
 
 Any token refresh logic (e.g., OAuth refresh) must run inside `probe(ctx)` at those times.
 

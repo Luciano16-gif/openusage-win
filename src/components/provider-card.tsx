@@ -303,6 +303,12 @@ export function ProviderCard({
           <SkeletonLines lines={filteredSkeletonLines} />
         )}
 
+        {!loading && !error && filteredLines.length === 0 && scopeFilter === "overview" && (
+          <p className="text-xs text-muted-foreground">
+            {lines.length > 0 ? "Open the provider to see available limits." : "No usage data yet."}
+          </p>
+        )}
+
         {hasStaleData && (
           <div className="space-y-4">
             {groupLinesByType(filteredLines).map((group, gi) =>

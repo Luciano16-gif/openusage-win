@@ -161,14 +161,14 @@ describe("useSettingsBootstrap", () => {
     getEnabledPluginIdsMock.mockReturnValue(["codex"])
   })
 
-  it("skips Antigravity in the startup batch", async () => {
+  it("includes Antigravity in the startup batch", async () => {
     getEnabledPluginIdsMock.mockReturnValue(["codex", "antigravity"])
     const args = createArgs()
 
     renderHook(() => useSettingsBootstrap(args))
 
-    await waitFor(() => expect(args.startBatch).toHaveBeenCalledWith(["codex"]))
-    expect(args.setLoadingForPlugins).toHaveBeenCalledWith(["codex"])
+    await waitFor(() => expect(args.startBatch).toHaveBeenCalledWith(["codex", "antigravity"]))
+    expect(args.setLoadingForPlugins).toHaveBeenCalledWith(["codex", "antigravity"])
   })
 
   it("disables autostart when applyStartOnLogin receives false", async () => {

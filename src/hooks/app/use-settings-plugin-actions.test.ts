@@ -195,10 +195,10 @@ describe("useSettingsPluginActions", () => {
     expect(setPluginSettings).toHaveBeenNthCalledWith(2, { order: ["a", "b"], disabled: ["b", "a"] })
   })
 
-  it("enables Antigravity without starting a probe", () => {
+  it("loads Antigravity when enabled", () => {
     const setPluginSettings = vi.fn()
     const setLoadingForPlugins = vi.fn()
-    const startBatch = vi.fn()
+    const startBatch = vi.fn().mockResolvedValue(["antigravity"])
     const { result } = renderHook(() =>
       useSettingsPluginActions({
         pluginSettings: { order: ["antigravity"], disabled: ["antigravity"] },
@@ -213,8 +213,8 @@ describe("useSettingsPluginActions", () => {
     act(() => result.current.handleToggle("antigravity"))
 
     expect(setPluginSettings).toHaveBeenCalledWith({ order: ["antigravity"], disabled: [] })
-    expect(setLoadingForPlugins).not.toHaveBeenCalled()
-    expect(startBatch).not.toHaveBeenCalled()
+    expect(setLoadingForPlugins).toHaveBeenCalledWith(["antigravity"])
+    expect(startBatch).toHaveBeenCalledWith(["antigravity"])
   })
 
   it("returns early when plugin settings are missing", () => {

@@ -191,7 +191,7 @@ export function useSettingsBootstrap({
           setMenubarIconStyle(storedMenubarIconStyle)
           setMenubarMetric(storedMenubarMetric)
 
-          const enabledIds = getEnabledPluginIds(normalized).filter((id) => id !== "antigravity")
+          const enabledIds = getEnabledPluginIds(normalized)
           setLoadingForPlugins(enabledIds)
           try {
             await startBatch(enabledIds)

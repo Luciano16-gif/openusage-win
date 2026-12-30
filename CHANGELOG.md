@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.28-win.4
+
+### Antigravity
+- Read quotas through the official agy CLI. Sign in with agy before using Antigravity. (@Luciano16-gif)
+- Refresh automatically at startup, when enabled, and on the selected schedule. (@Luciano16-gif)
+- Show Claude Weekly in Overview even at 0% remaining, and explain empty cards. (@Luciano16-gif)
+
 ## v0.6.28
 
 ### New Features

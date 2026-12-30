@@ -60,6 +60,19 @@ describe("ProviderCard", () => {
     expect(onRetry).toHaveBeenCalledTimes(1)
   })
 
+  it("explains an empty overview when only detail limits are available", () => {
+    render(
+      <ProviderCard
+        name="Antigravity"
+        displayMode="used"
+        scopeFilter="overview"
+        skeletonLines={[{ label: "Argon Weekly", type: "progress", scope: "detail" }]}
+        lines={[{ label: "Argon Weekly", type: "progress", used: 20, limit: 100, format: { kind: "percent" } }]}
+      />
+    )
+    expect(screen.getByText("Open the provider to see available limits.")).toBeInTheDocument()
+  })
+
   it("renders loading skeleton", () => {
     render(
       <ProviderCard

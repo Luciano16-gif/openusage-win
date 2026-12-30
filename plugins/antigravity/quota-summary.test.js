@@ -1,3 +1,4 @@
+import manifest from "./plugin.json"
 import { describe, expect, it, vi } from "vitest"
 import { makeCtx } from "../test-helpers.js"
 import "./plugin.js"
@@ -19,6 +20,16 @@ function readBuckets(...buckets) {
 }
 
 describe("Antigravity CLI quotas", () => {
+  it("keeps exhausted Claude Weekly in Overview when the five-hour bucket is disabled", () => {
+    const lines = readBuckets(
+      { id: "3p-5h", disabled: true },
+      { id: "3p-weekly", window: "weekly", remaining_fraction: 0 },
+    )
+    const overview = manifest.lines.filter(line => line.scope === "overview")
+    expect(lines.filter(line => overview.some(row => row.label === line.label)))
+      .toMatchObject([{ label: "Claude Weekly", used: 100, limit: 100 }])
+  })
+
   it("maps CLI buckets to the existing rows, in order", () => {
     const reset = "2026-12-07T01:02:03.123Z"
     const lines = readBuckets(

@@ -72,7 +72,7 @@ describe("useProbeAutoUpdate", () => {
 
     const setLoadingForPlugins = vi.fn()
     const setErrorForPlugins = vi.fn()
-    const startBatch = vi.fn().mockResolvedValue(["idle"])
+    const startBatch = vi.fn().mockResolvedValue(["idle", "antigravity"])
     const isPluginLoading = vi.fn((id: string) => id === "slow")
 
     renderHook(() =>
@@ -92,8 +92,8 @@ describe("useProbeAutoUpdate", () => {
 
     expect(isPluginLoading).toHaveBeenCalledWith("slow")
     expect(isPluginLoading).toHaveBeenCalledWith("idle")
-    expect(setLoadingForPlugins).toHaveBeenCalledWith(["idle"])
-    expect(startBatch).toHaveBeenCalledWith(["idle"])
+    expect(setLoadingForPlugins).toHaveBeenCalledWith(["idle", "antigravity"])
+    expect(startBatch).toHaveBeenCalledWith(["idle", "antigravity"])
     expect(setErrorForPlugins).not.toHaveBeenCalled()
   })
 
